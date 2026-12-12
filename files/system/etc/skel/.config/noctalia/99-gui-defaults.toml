@@ -57,13 +57,13 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper.default]
-path = "~/Pictures/wallhaven-x83ex3.png"
+path = "~/Pictures/Wallpapers/wallhaven-x83ex3.png"
 
 [wallpaper.last]
-path = "~/Pictures/wallhaven-x83ex3.png"
+path = "~/Pictures/Wallpapers/wallhaven-x83ex3.png"
 
 [wallpaper.monitors.eDP-1]
-path = "~/Pictures/wallhaven-x83ex3.png"
+path = "~/Pictures/Wallpapers/wallhaven-x83ex3.png"
 
 [widget.brightness]
 enabled = false

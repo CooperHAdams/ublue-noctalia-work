@@ -22,6 +22,7 @@ modules:
         - greetd
         - tuigreet
         - noctalia-greeter
+        - bibata-cursor-theme
         - xfce-polkit
 
         # 2. Core Wayland Laptop Stack & Wallhaven Dependency
