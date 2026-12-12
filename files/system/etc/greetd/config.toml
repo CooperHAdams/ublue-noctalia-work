@@ -2,5 +2,6 @@
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions"
+#command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions"
+command = "/usr/bin/noctalia-greeter-session"
 user = "greetd"

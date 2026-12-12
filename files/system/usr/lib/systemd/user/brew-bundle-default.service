@@ -1,0 +1,13 @@
+[Unit]
+Description=Install default Homebrew packages from image Brewfile
+After=network-online.target
+ConditionPathExists=/usr/share/ublue-os/homebrew/Brewfile
+ConditionPathExists=/home/linuxbrew/.linuxbrew/bin/brew
+ConditionPathExists=!%h/.config/.brew-bundle-default.done
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/home/linuxbrew/.linuxbrew/bin/brew bundle --file=/usr/share/ublue-os/homebrew/Brewfile && touch "%h/.config/.brew-bundle-default.done"'
+
+[Install]
+WantedBy=default.target

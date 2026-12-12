@@ -1,0 +1,33 @@
+# noctalia-greeter sync.toml (UI + Sync; not managed by Nix)
+# [session] last, [session.power] suspend/reboot/shutdown, [[session.actions]] action/command/label/glyph
+# [appearance] scheme, theme_mode, corner_radius_scale, font_family
+# [appearance.palette] full color role table, [appearance.wallpaper]/[appearance.wallpapers.<connector>]
+# [output] layout/transforms/scales
+
+[appearance]
+corner_radius_scale = 1.0
+font_family = "sans-serif"
+scheme = "Synced"
+theme_mode = "dark"
+
+    [appearance.palette]
+    error = "#FD4663"
+    hover = "#9BFECE"
+    on_error = "#0E0E43"
+    on_hover = "#0E0E43"
+    on_primary = "#0E0E43"
+    on_secondary = "#0E0E43"
+    on_surface = "#F3EDF7"
+    on_surface_variant = "#7C80B4"
+    on_tertiary = "#0E0E43"
+    outline = "#21215F"
+    primary = "#FFF59B"
+    secondary = "#A9AEFE"
+    shadow = "#070722"
+    surface = "#070722"
+    surface_variant = "#11112D"
+    tertiary = "#9BFECE"
+
+    [appearance.wallpaper]
+    fill_mode = "crop"
+    path = "/var/lib/noctalia-greeter/wallpaper.jpg"

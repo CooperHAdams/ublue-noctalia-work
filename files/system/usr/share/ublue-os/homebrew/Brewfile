@@ -1,0 +1,74 @@
+tap "colindean/fonts-nonfree", trusted: true
+# Use any Linux distribution inside your terminal
+brew "distrobox"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU compiler collection
+brew "gcc"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Tools for manipulating next-generation sequencing data
+brew "samtools"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Neo-grotesque sans serif family from Monotype
+cask "font-arial"
+# Heavy sans serif display face from the Arial family
+cask "font-arial-black"
+# Monospaced slab serif based on typewriter lettering
+cask "font-courier-new"
+# Serif typeface designed by Matthew Carter for reading on screens
+cask "font-georgia"
+cask "colindean/fonts-nonfree/font-microsoft-office"
+# Serif text typeface originally designed for The Times
+cask "font-times-new-roman"
+# Humanist sans serif designed for reading on screen
+cask "font-trebuchet-ms"
+# Wide sans serif designed for legibility on low-resolution screens
+cask "font-verdana"
+flatpak "app.eduroam.geteduroam"
+flatpak "be.alexandervanhee.gradia"
+flatpak "com.github.PintaProject.Pinta"
+flatpak "com.github.tchx84.Flatseal"
+flatpak "com.mattjakeman.ExtensionManager"
+flatpak "com.ranfdev.DistroShelf"
+flatpak "io.github.flattool.Ignition"
+flatpak "io.github.flattool.Warehouse"
+flatpak "io.github.igorlogius.scr2ppm"
+flatpak "io.github.kolunmi.Bazaar"
+flatpak "io.gitlab.adhami3310.Impression"
+flatpak "io.missioncenter.MissionCenter"
+flatpak "it.mijorus.smile"
+flatpak "org.chromium.Chromium"
+flatpak "org.gnome.Calculator"
+flatpak "org.gnome.Calendar"
+flatpak "org.gnome.Characters"
+flatpak "org.gnome.Connections"
+flatpak "org.gnome.Contacts"
+flatpak "org.gnome.Decibels"
+flatpak "org.gnome.DejaDup"
+flatpak "org.gnome.FileRoller"
+flatpak "org.gnome.Firmware"
+flatpak "org.gnome.Logs"
+flatpak "org.gnome.Loupe"
+flatpak "org.gnome.Maps"
+flatpak "org.gnome.NautilusPreviewer"
+flatpak "org.gnome.Papers"
+flatpak "org.gnome.Showtime"
+flatpak "org.gnome.SimpleScan"
+flatpak "org.gnome.Snapshot"
+flatpak "org.gnome.TextEditor"
+flatpak "org.gnome.Weather"
+flatpak "org.gnome.baobab"
+flatpak "org.gnome.clocks"
+flatpak "org.gnome.font-viewer"
+flatpak "org.libreoffice.LibreOffice"
+flatpak "org.mozilla.firefox"
+flatpak "org.mozilla.thunderbird_esr"
+flatpak "page.tesk.Refine"

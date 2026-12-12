@@ -1,20 +1,22 @@
 name: ublue-noctalia-work
-description: Universal Blue work laptop image with Umbriel, Noctalia Shell, tuigreet, Bluefin QOL, and Starship
+description: Universal Blue work laptop image with Umbriel (Terra), Noctalia Shell, Bluefin QOL, and custom defaults
 base-image: ghcr.io/ublue-os/base-main
 image-version: 45
 
 modules:
   - type: dnf
     repos:
-      copr:
-        - ldivizio/desktop
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
     remove:
       packages:
         - kmscon
     install:
       packages:
-        # 1. Compositor, Shell & Login Greeter
-        - umbriel
+        # 1. Terra Repo, Compositor, Shell & Login Greeter
+        - terra-release
+        - umbriel-nightly
+        - xdg-desktop-portal-umbriel-nightly
         - noctalia
         - quickshell
         - greetd
@@ -22,7 +24,7 @@ modules:
         - noctalia-greeter
         - xfce-polkit
 
-        # 2. Core Wayland Laptop Stack
+        # 2. Core Wayland Laptop Stack & Wallhaven Dependency
         - xdg-desktop-portal
         - xdg-desktop-portal-gtk
         - xorg-x11-server-Xwayland
@@ -45,6 +47,7 @@ modules:
         - NetworkManager-wifi
         - NetworkManager-openvpn
         - NetworkManager-openconnect
+        - ImageMagick
         - google-noto-sans-fonts
         - google-noto-emoji-fonts
         - jetbrains-mono-fonts-all
@@ -103,8 +106,9 @@ modules:
     snippets:
       - "sed -i 's/^hosts:.*/hosts:      files myhostname mdns4_minimal [NOTFOUND=return] resolve [!UNAVAIL=return] dns/' /etc/nsswitch.conf"
       - "ln -sf /usr/lib/systemd/system/getty@.service /etc/systemd/system/autovt@.service"
+      - "grep -q 'linuxbrew' /etc/bashrc || echo 'test -d /home/linuxbrew/.linuxbrew && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"' >> /etc/bashrc"
       - |
-        cat << 'EOF' >> /etc/bashrc
+        grep -q 'powerline.sh' /etc/bashrc || cat << 'EOF' >> /etc/bashrc
         if [ -f /usr/share/powerline/bash/powerline.sh ]; then
           powerline-daemon -q
           POWERLINE_BASH_CONTINUATION=1
@@ -124,14 +128,57 @@ modules:
         - bootc-fetch-apply-updates.timer
       disabled:
         - getty@tty1.service
+    user:
+      enabled:
+        - brew-bundle-default.service
 
   - type: default-flatpaks
     configurations:
       - scope: system
         notify: true
         install:
+          # Browsers, Mail, Office & Network
           - org.mozilla.firefox
+          - org.chromium.Chromium
+          - org.mozilla.thunderbird_esr
           - org.libreoffice.LibreOffice
+          - org.gnome.Papers
+          - app.eduroam.geteduroam
+
+          # System, App Store & Container Utilities
+          - io.github.kolunmi.Bazaar
           - com.github.tchx84.Flatseal
+          - io.github.flattool.Warehouse
+          - io.github.flattool.Ignition
+          - com.ranfdev.DistroShelf
+          - io.missioncenter.MissionCenter
+          - io.gitlab.adhami3310.Impression
+          - org.gnome.DejaDup
+          - org.gnome.Firmware
+          - org.gnome.Logs
+          - org.gnome.baobab
+          - org.gnome.Connections
+          - it.mijorus.smile
+
+          # Media, Screenshots & Graphics
+          - be.alexandervanhee.gradia
+          - com.github.PintaProject.Pinta
+          - io.github.igorlogius.scr2ppm
+          - org.gnome.Loupe
+          - org.gnome.Showtime
+          - org.gnome.Decibels
+          - org.gnome.Snapshot
+
+          # Desktop Utilities
+          - org.gnome.Calculator
+          - org.gnome.Calendar
+          - org.gnome.Characters
+          - org.gnome.Contacts
+          - org.gnome.Maps
+          - org.gnome.SimpleScan
+          - org.gnome.TextEditor
+          - org.gnome.Weather
+          - org.gnome.clocks
+          - org.gnome.font-viewer
 
   - type: signing
